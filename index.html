@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f6ef">
+<meta name="description" content="PawMatch is a simulated Malaysian rescue fundraiser. Try a gift, inspect the sponsor ledger, and audit the matching policy.">
+<title>PawMatch • A second gift for Suri</title>
+<style>
+:root{--paper:#f8f6ef;--ink:#163e37;--dim:#526a64;--green:#09664d;--light:#e2f3e7;--gold:#f6bc56;--line:#dce4da;--grey:#6a7772;--white:#fff;--red:#9f3e21}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.47 "Segoe UI",system-ui,sans-serif;letter-spacing:-.012em}button,select,input{color:inherit;font:inherit}button,select{cursor:pointer}button{background:none;border:0;padding:0;font-weight:650;transition:background .17s,color .17s,box-shadow .17s,transform .17s}button:hover{color:var(--green)}button:active{transform:translateY(1px)}button:disabled{opacity:.55;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c88113;outline-offset:3px}[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.09;letter-spacing:-.04em}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500}h1{font-size:clamp(2.15rem,4.2vw,3.65rem)}h2{font-size:clamp(1.7rem,3.5vw,2.35rem)}h3{font-size:1.15rem}strong,.num{font-variant-numeric:tabular-nums}small,.muted{font-size:.88rem;color:var(--dim)}.sub{color:var(--dim);margin-top:10px;max-width:72ch}.wrap{width:min(1090px,91%);margin:auto}.row,.bar,.flex{display:flex;align-items:center;gap:12px}.row,.bar{justify-content:space-between}.top{border-bottom:1px solid #dedfd4}.bar{min-height:78px}.brand{font:700 1.62rem Georgia,serif;letter-spacing:-.06em;gap:8px}.brand svg{width:38px;height:38px}.brand:hover{color:var(--ink)}
+nav{gap:8px!important}nav button{font-size:15px;border-radius:99px;padding:9px 18px;color:var(--dim)}nav button[aria-current="page"]{color:var(--ink);background:#e1eadf}.badge,.eyebrow{font-weight:700;font-size:.72rem;letter-spacing:.11em;text-transform:uppercase}.badge{display:inline-flex;align-items:center;gap:7px;border-radius:99px;background:#ffedcb;color:#804c0a;padding:7px 13px}.dot{width:7px;height:7px;background:currentColor;display:inline-block;border-radius:50%}.eyebrow{color:var(--green);margin-bottom:13px}.page{padding:clamp(26px,4.5vw,56px) 0 30px}
+.gift{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,78px);align-items:start}.poster{position:relative;border-radius:28px;overflow:hidden;background:#bfdfcc;margin-bottom:25px}.poster svg{width:100%;display:block}.where{position:absolute;left:18px;top:18px;border-radius:55px;background:#fff9efed;display:flex;gap:6px;padding:7px 12px;align-items:center;font-size:.8rem;font-weight:650}.where svg{width:15px;height:15px}
+.story .sub{font-size:1rem;line-height:1.58;margin-bottom:13px}.story h1 em{font-weight:400;color:var(--green)}.textlink{color:var(--green);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;font-size:.92rem}.card{background:white;border:1px solid var(--line);border-radius:25px;padding:clamp(22px,3.4vw,37px);box-shadow:0 8px 32px #183d3210,0 2px 4px #163e3705}.checkout{padding:clamp(22px,3vw,33px)}.checkout h2{margin-bottom:5px}.label{font-weight:650;font-size:.9rem;display:block;margin-bottom:8px}.field{margin-top:18px}.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.choices button,.input,select,.ghost{border:1px solid #cddad1;border-radius:12px;background:white;min-height:44px}.choices button{font-size:.93rem;white-space:nowrap}.choices button[aria-pressed=true]{color:var(--green);background:#e8f6ed;border:2px solid var(--green)}.choices button:hover,.ghost:hover{background:#edf5ef}
+.input{margin-top:9px;padding:7px 13px;gap:10px}.input:focus-within{box-shadow:0 0 0 2px var(--green)}.input input{width:100%;min-width:0;border:none;outline:none;font-size:1.1rem;font-weight:650}.input small{white-space:nowrap;font-size:.76rem}.fieldpair{display:grid;grid-template-columns:1fr 1.23fr;gap:12px;margin-bottom:18px}select{padding:8px 10px;width:100%;font-weight:500;font-size:.92rem}.offer{border-radius:15px;background:#e1f3e8;padding:16px 17px}.offer.off{background:#f7f2e6}.offer .flex{gap:8px}.offer b{font-size:1.03rem}.offer p{font-size:.85rem;color:#385c52;margin-top:5px}.offer details{margin-top:7px;font-size:.82rem}.offer summary{font-weight:650;cursor:pointer;color:var(--green)}.money{font-size:1.15rem;white-space:nowrap}.total{margin:19px 0 14px;font-weight:600}.total strong{font-size:1.48rem;letter-spacing:-.035em}.primary{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;background:var(--green);color:white;border-radius:13px;min-height:53px;padding:13px 16px;width:100%;font-size:1rem;font-weight:650}.primary:hover{background:#064e3b;color:white}.fine{color:var(--dim);margin-top:10px;text-align:center;font-size:.79rem}.error{color:var(--red);font-size:.84rem;margin-top:7px}.ghost{padding:10px 16px;font-size:.9rem}.ghost.warn{color:var(--red)}.receipt{text-align:center}.seal{background:#dcefe2;color:var(--green);display:grid;place-items:center;margin:7px auto 22px;border-radius:50%;width:76px;height:76px}.receipt .bill{text-align:left;margin:25px 0;border-top:1px dashed #c6d4ca;border-bottom:1px dashed #c6d4ca;padding:12px 0}.bill .row{padding:7px 0}.receipt .textlink{margin-top:18px}
+.headline{margin-bottom:27px}.headline h1{font-size:clamp(2.2rem,4vw,3.2rem)}.meter{height:12px;background:#e0eae1;border-radius:999px;overflow:hidden;margin:20px 0 12px}.meter span{display:block;height:100%;border-radius:inherit;background:#0a7256;transition:width .35s}.metrics{display:grid;gap:18px;grid-template-columns:repeat(3,1fr);margin:22px 0}.metrics div{border-left:2px solid #d1e2d5;padding-left:16px}.metrics small{display:block;margin:0 0 5px}.metrics strong{font-size:clamp(1.17rem,2.7vw,1.85rem);letter-spacing:-.045em;line-height:1.12}.ledger{margin-top:22px}.tools{flex-wrap:wrap}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{white-space:nowrap;font-size:.88rem;padding:13px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left;padding-left:0}th{font-size:.78rem;color:var(--dim)}.notice{padding:13px 16px;border-radius:12px;background:#fff2d9;margin-top:16px;color:#674315;font-size:.9rem}.empty{margin:18px 0;background:#f3f6f1;border-radius:12px;padding:22px;text-align:center}.empty button{display:block;margin:10px auto 0}
+.figures{display:grid;grid-template-columns:1.25fr 1fr;gap:22px}.barlabel{font-size:.94rem;margin-top:19px}.barlabel+.meter{height:20px;margin-top:7px}.barlabel+.meter span{background:#acbfb5}.barlabel.best+.meter span{background:var(--green)}.big{font-family:Georgia,serif;font-size:clamp(2rem,4vw,3.1rem);color:var(--green);letter-spacing:-.05em}.tint{background:#e4f2e5;box-shadow:none}.mini{font-size:.9rem;line-height:1.52;color:#3e5e55}.detail{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin:28px 0}.detail h3{margin-bottom:10px}.detail p{font-size:.94rem;color:var(--dim);line-height:1.57}.foot{border-top:1px solid #dcdfd3;padding:21px 0;margin-top:14px;display:flex;gap:18px;justify-content:space-between;font-size:.8rem;color:var(--dim)}.foot strong{color:var(--ink)}.fund{display:inline-flex;gap:7px;align-items:center;font-size:.8rem;color:var(--green);border:1px solid #c8e0d3;background:#eef8f0;border-radius:99px;padding:6px 11px;white-space:nowrap}.moneybox{display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:5px}.banner{margin-bottom:13px}.nowrap{white-space:nowrap}
+@media(min-width:851px) and (max-height:810px){.page{padding-top:25px}.bar{min-height:65px}.poster{margin-bottom:17px}.story h1{font-size:3rem}.checkout{padding:24px 27px}.field{margin-top:14px}.total{margin:13px 0 10px}.offer{padding:13px 15px}.fieldpair{margin-bottom:14px}.story .sub{font-size:.95rem}}
+@media(max-width:850px){.wrap{width:min(610px,91%)}.gift,.figures,.detail{grid-template-columns:1fr;gap:22px}.poster{max-height:280px;margin-bottom:20px}.poster svg{margin-top:-5%}.where svg{margin:0}.bar{flex-wrap:wrap;padding:14px 0 10px;gap:10px}nav{order:3;width:100%;justify-content:center}nav button{flex:1;padding:9px 3px;font-size:.9rem;white-space:nowrap}.story h1{font-size:clamp(2rem,7.6vw,2.55rem)}.foot{display:block}.foot span{display:block;margin-top:6px}.metrics{gap:9px}.metrics div{padding-left:8px}.metrics strong{font-size:1.15rem}.metrics small{font-size:.78rem}.page{padding:22px 0}.story .sub{margin-bottom:8px}.headline{display:block}.headline .ghost{margin-top:15px}}
+@media(max-width:480px){.poster svg{margin-top:0}.poster{border-radius:20px}.where{top:10px;left:10px;font-size:.72rem;padding:5px 8px}.fieldpair{gap:8px}.choices{gap:5px}.choices button, select{font-size:.84rem}select{padding:8px 5px}.card{padding:19px}.fund{font-size:.76rem;padding:5px 8px}.metrics strong{font-size:1.03rem}.brand{font-size:1.38rem}.headline h1{font-size:2.15rem}.top .badge{font-size:.66rem}.label{font-size:.84rem}.offer{padding:14px}.offer b{font-size:.93rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header class="top"><div class="wrap bar">
+<button class="brand flex" data-view="give" aria-label="PawMatch home"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="14" fill="#09664d"/><g fill="#fff3d4"><ellipse cx="10" cy="19" rx="3.5" ry="4.4" transform="rotate(-24 10 19)"/><ellipse cx="18" cy="12" rx="3.6" ry="4.7"/><ellipse cx="27" cy="12" rx="3.6" ry="4.7"/><ellipse cx="34" cy="19" rx="3.5" ry="4.4" transform="rotate(24 34 19)"/><path d="M12 29Q22 10 32 29Q36 38 24 34Q22 33 20 34Q8 38 12 29Z"/></g><path d="M22 31Q14 25 19.5 24Q21 24 22 25Q24 23 26 24.5Q29 27 22 31" fill="#df783d"/></svg>PawMatch</button>
+<nav class="flex" aria-label="Main"><button data-view="give" aria-current="page">Give</button><button data-view="ledger">Sponsor desk</button><button data-view="research">Evidence</button></nav>
+<span class="badge"><span class="dot"></span>Sandbox · MYR</span></div></header>
+<main class="wrap">
+<div id="storageNote" class="notice" hidden>This browser blocks local storage. Demo gifts will last for this tab only.</div>
+<section id="give" class="page gift">
+<div class="story">
+<div class="poster">
+<svg viewBox="0 0 560 375" role="img" aria-labelledby="suriTitle">
+<title id="suriTitle">Suri, an orange tabby with a bandaged paw and a green collar, resting by a sunny window.</title>
+<defs>
+<linearGradient id="sky" x2=".35" y2="1"><stop stop-color="#99d8ce"/><stop offset="1" stop-color="#e8efc8"/></linearGradient>
+<linearGradient id="coat" x2=".2" y2="1"><stop stop-color="#ffbd68"/><stop offset="1" stop-color="#f48c44"/></linearGradient>
+<pattern id="blanket" width="45" height="32" patternUnits="userSpaceOnUse"><path d="M6 10l6 -5m-4 11l8 -7" stroke="#ffe0a1" stroke-width="3" fill="none" stroke-linecap="round"/></pattern>
+<g id="leaf"><path d="M0 0C-29 -3 -48 -31 -47 -71Q-1 -58 0 0" fill="#398d71"/><path d="M0 0Q-15 -34 -31 -48" stroke="#17725c" fill="none" stroke-width="3" stroke-linecap="round"/></g>
+<g id="shine" fill="#fffce9"><path d="M0 -14Q2 -2 11 0Q2 1 0 14Q-2 1 -11 0Q-2 -2 0 -14"/></g>
+</defs>
+<rect width="560" height="375" fill="url(#sky)"/>
+<circle cx="441" cy="87" r="60" fill="#fff1ad"/>
+<path d="M0 200Q58 154 130 158Q211 162 318 172T560 110V310H0" fill="#93c5a5"/>
+<path d="M0 216L49 215V162L75 137L102 162V223H131V189H165V165H202V218H346V147H364V134H373V119H379V94H384V119H390V134H395V146H412V135H421V119H428V94H432V119H438V135H447V147H453V207H490V178L524 154L560 185V283H0" fill="#79b3a0"/>
+<path d="M393 165h24v9h-24zM370 144h20v4h-20zm48 0h21v4h-21z" fill="#c6debd"/>
+<path d="M0 244Q122 220 259 244Q407 208 560 219V375H0" fill="#428670"/>
+<g transform="translate(59 278)"><use href="#leaf" transform="rotate(-30) scale(1.45)"/><use href="#leaf" transform="rotate(15) scale(1.75)"/><use href="#leaf" transform="rotate(61) scale(1.4)"/><use href="#leaf" transform="rotate(98) scale(1.1)"/></g>
+<g transform="translate(511 285)"><use href="#leaf" transform="rotate(-11) scale(1.28)"/><use href="#leaf" transform="rotate(18) scale(1.45)"/><use href="#leaf" transform="rotate(54) scale(1.55)"/><use href="#leaf" transform="rotate(86) scale(1.25)"/></g>
+<path d="M0 283Q143 246 286 273T560 272V375H0" fill="#ffcf82"/>
+<path d="M0 283Q143 246 286 273T560 272V375H0" fill="url(#blanket)"/>
+<ellipse cx="286" cy="321" rx="195" ry="26" fill="#da8855" opacity=".45"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+<path d="M361 296C454 320 507 288 475 242C462 222 445 240 454 257C463 278 429 280 402 266" fill="none" stroke="#d76e35" stroke-width="43"/>
+<path d="M456 295l-15 -23M475 276l-25 -5" stroke="#a94c2d" stroke-width="12"/>
+<path d="M170 297C173 202 273 175 359 192C418 204 459 296 401 317Q375 326 326 318H190Z" fill="url(#coat)"/>
+<path d="M340 190Q317 202 324 234Q349 204 358 193M375 198Q350 219 359 245Q375 221 395 211M410 227Q389 233 385 257Q406 246 424 248" fill="#d87234"/>
+<path d="M186 216Q130 279 184 317H302Q337 287 288 209" fill="#fff1d9"/>
+<path d="M311 318Q290 312 309 297C337 273 395 288 394 306Q389 327 311 318Z" fill="#ef9349"/>
+<path d="M197 257C169 267 155 300 165 316Q175 330 226 323Q241 316 225 298L219 267" fill="#ffb15d"/>
+<path d="M167 298Q138 304 153 321Q167 334 219 325Q231 318 221 308Z" fill="#fff1d9"/>
+<path d="M169 315L166 325M182 316L181 327" fill="none" stroke="#d4a87c" stroke-width="3"/>
+<path d="M265 254Q241 273 239 305L302 313Q322 281 297 255" fill="#f5a34b"/>
+<path d="M243 288Q267 293 307 288L306 311Q320 314 310 326Q299 335 247 330Q229 325 238 312Z" fill="#fffcf5"/>
+<path d="M242 297L304 302M240 307L304 311" stroke="#d4dfd8" stroke-width="4"/>
+<path d="M257 321V329M271 321V330" stroke="#d4dfd8" stroke-width="3"/>
+<path d="M154 215Q230 259 299 216L300 234Q231 274 160 236Z" fill="#0e6a54"/>
+<circle cx="229" cy="248" r="15" fill="#db9137"/><circle cx="228" cy="245" r="13" fill="#ffcf5f"/>
+<path d="M224 246h8m-4 -4v8" stroke="#985c2c" stroke-width="3"/>
+<g transform="rotate(-6 231 157)">
+<path d="M134 146Q119 86 137 53Q153 50 192 85Q225 74 268 87Q313 53 327 62Q340 88 323 146Q352 216 270 235Q230 245 188 233Q112 214 134 146Z" fill="url(#coat)"/>
+<path d="M145 121Q135 94 143 72Q160 77 177 99Q156 104 145 121M286 99Q301 81 318 79Q325 98 314 126Q301 110 286 99" fill="#e57d64"/>
+<path d="M193 86Q193 108 211 117L209 81M225 80Q217 103 231 122Q243 106 240 80M254 83L251 117Q270 108 268 87M131 151Q142 153 163 167Q143 168 128 161M129 177Q144 173 161 181Q145 189 134 188M328 151Q309 153 296 167Q316 168 331 160M332 177Q312 173 297 183Q313 188 327 188" fill="#d86d32"/>
+<path d="M153 210Q170 182 210 181Q223 172 230 157Q236 173 248 181Q288 180 302 211Q281 239 231 240Q178 239 153 210" fill="#fff3dc"/>
+<g fill="#283930"><ellipse cx="190" cy="155" rx="12" ry="16"/><ellipse cx="271" cy="155" rx="12" ry="16"/></g>
+<circle cx="194" cy="150" r="4" fill="white"/><circle cx="275" cy="150" r="4" fill="white"/>
+<ellipse cx="179" cy="180" rx="14" ry="6" fill="#ed875b"/><ellipse cx="284" cy="180" rx="14" ry="6" fill="#ed875b"/>
+<path d="M220 181Q230 176 240 181Q240 185 230 190Q220 185 220 181Z" fill="#a95748"/>
+<path d="M230 190Q226 203 215 197M230 190Q234 203 246 197" fill="none" stroke="#594438" stroke-width="3.5"/>
+<path d="M173 187L112 179M170 195L111 199M287 187L348 180M288 195L347 200" stroke="#774b35" stroke-width="2.5" fill="none"/>
+</g></g>
+<use href="#shine" transform="translate(91 120)"/><use href="#shine" transform="translate(360 64) scale(.7)"/><use href="#shine" transform="translate(446 197) scale(.82)"/>
+<path d="M381 106C359 91 349 76 362 71Q373 68 379 80Q384 66 396 70C409 77 396 95 381 106" fill="#e47356" transform="rotate(13 381 87)"/>
+</svg>
+<span class="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22Q4 13 4 9a8 8 0 1116 0q0 4-8 13Z"/><circle cx="12" cy="9" r="2.5"/></svg>Kuala Lumpur</span>
+</div>
+<p class="eyebrow">Foster care · Fictional rescue</p>
+<h1>Help Suri get <em>back on her paws.</em></h1>
+<p class="sub">Suri is resting with a foster family while her paw heals. Choose a gift for her clinic visits or meals. A sponsor can add up to RM20 to an eligible gift.</p>
+<button class="textlink" data-view="research">How does the match work?</button>
+</div>
+<div class="card checkout">
+<form id="checkout" novalidate>
+<div class="moneybox"><h2>Make a gift</h2><button class="fund" type="button" data-view="ledger"><span class="dot"></span><span id="balance">RM100 left</span></button></div>
+<p class="muted">Try a donation in Malaysian ringgit.</p>
+<div class="field"><label class="label" for="amount">Your gift</label>
+<div class="choices"><button type="button" data-amount="10">RM10</button><button type="button" data-amount="25" aria-pressed="true">RM25</button><button type="button" data-amount="50">RM50</button><button type="button" data-amount="100">RM100</button></div>
+<div class="input flex"><b>RM</b><input id="amount" type="text" inputmode="numeric" maxlength="4" value="25" autocomplete="off" aria-describedby="hint amountError" required><small id="hint">RM5–200 · whole RM</small></div>
+<p class="error" id="amountError" hidden>Enter a whole amount between RM5 and RM200.</p></div>
+<div class="fieldpair"><div class="field"><label for="fund" class="label">Gift for</label><select id="fund"><option value="0">Clinic visits</option><option value="1">Meals</option></select></div>
+<div class="field"><label class="label" for="profile">Test scenario</label><select id="profile"><option value="first">First visit</option><option value="return">Returning donor</option><option value="burst">Rapid retries</option></select></div></div>
+<div class="offer" id="offer">
+<div class="row"><div class="flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9Q3 9 6 4Q10 1 12 9Q14 1 18 4Q21 9 12 9"/></svg><b id="offerTitle">Sponsor match</b></div><strong id="match" class="money"></strong></div>
+<p id="reason"></p>
+<details><summary>See the decision</summary><p id="prob"></p><p id="rationale"></p><p>Predictions use synthetic checkouts. Choosing a scenario does not create a donor profile.</p></details></div>
+<div class="row total" aria-live="polite"><span>Combined gift before fees</span><strong id="total"></strong></div>
+<button type="submit" class="primary" id="pay"></button>
+<p class="fine">Simulation only. No money moves or card details are taken.</p>
+</form>
+<div id="receipt" class="receipt" hidden>
+<div class="seal"><svg width="42" height="42" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></div>
+<p class="eyebrow" id="receiptId"></p><h2 tabindex="-1" id="thanks">Thank you for helping Suri.</h2><p class="sub" id="receiptText"></p>
+<div class="bill" id="bill"></div>
+<button id="newGift" class="primary">Start another test gift</button><button data-view="ledger" class="textlink">Inspect the sponsor ledger</button>
+<p class="fine">Simulated receipt only. No payment was made.</p></div>
+</div></section>
+<section id="ledger" class="page" hidden>
+<div class="headline row"><div><p class="eyebrow">Sponsor desk · Local demo</p><h1>Follow every ringgit.</h1><p class="sub">Only settled test gifts use the sponsor pool. Refreshing preserves this browser’s ledger when local storage is available.</p></div><button class="ghost nowrap" data-view="give">Back to Suri</button></div>
+<div class="card"><div class="row"><h2>Matching pool</h2><strong class="money" id="poolLabel"></strong></div>
+<div class="meter" aria-hidden="true"><span id="poolFill"></span></div>
+<p class="mini" id="poolExplain"></p>
+<div class="metrics" id="stats"></div>
+<div class="row tools"><div><small id="postfees"></small></div><button class="textlink" data-view="research">View cost assumptions</button></div>
+</div>
+<div class="card ledger"><div class="row tools"><h3>Settled test gifts</h3><div class="flex tools"><button class="ghost" id="export">Save CSV</button><button class="ghost warn" id="reset">Reset demo</button></div></div>
+<div class="notice" id="resetAsk" hidden><div class="row tools"><span>Clear this browser’s test gifts and refill the pool?</span><div class="flex"><button id="cancelReset" class="ghost">Cancel</button><button class="ghost warn" id="doReset">Clear gifts</button></div></div></div>
+<div id="empty" class="empty">No gifts recorded yet. Try the RM25 clinic checkout.<button class="textlink" id="tryGift">Make a test gift</button></div>
+<div class="tablewrap" id="receiptTable" hidden><table><thead><tr><th>Receipt</th><th>Fund</th><th>Scenario</th><th>Gift</th><th>Match</th><th>Gross</th><th>Test</th></tr></thead><tbody id="log"></tbody></table></div>
+<p id="duplicate" class="notice" role="status" hidden></p>
+<p class="mini">Replay sends the same receipt ID through the local settlement check. Each ID can debit the pool only once. This demonstrates duplicate handling in one browser. A live rollout needs signed payment events and atomic server-side budget checks.</p>
+</div></section>
+<section id="research" class="page" hidden>
+<div class="headline"><p class="eyebrow">Evidence · Synthetic data only</p><h1>When does a match help?</h1><p class="sub">A limited pool can run out before the end of the day. PawMatch estimates where the promise of a match could bring in additional donor funds. This is a simulation, with no observed fundraising results.</p></div>
+<div class="figures">
+<div class="card"><h3>Estimated net proceeds</h3><p class="sub mini">Per 1,000 simulated checkout starts</p><div id="plot"></div></div>
+<div class="card tint"><p class="eyebrow">Compared with first come, first served</p><div id="delta" class="big"></div><p class="mini" id="bounds"></p><p class="sub mini" id="stress"></p></div>
+</div>
+<div class="card ledger"><h3>What reaches the rescue fund?</h3><div class="tablewrap"><table><thead><tr><th>Policy</th><th>Gifts</th><th>Donors (RM)</th><th>Sponsor (RM)</th><th>Fees (RM)</th><th>Ops (RM)</th><th>Net (RM)</th></tr></thead><tbody id="economics"></tbody></table></div>
+<p class="mini">Each row averages 40 held-out days, each with 1,000 distinct simulated users. Matches draw from RM900 per day. This checkout uses just RM100 so you can test depletion quickly. Figures are rounded independently.</p></div>
+<div class="detail">
+<div><h3>1. Estimate a settled gift</h3><p id="fit"></p></div>
+<div><h3>2. Spend only when eligible</h3><p id="rule"></p></div>
+<div><h3>3. Count the costs</h3><p>The one-file app assumes free static hosting and RM0 server inference per 1,000 users. A live pilot allows RM25 for backend and reconciliation, plus an illustrative 2.5% and RM0.50 per settled donor payment. We assume one fee-free sponsor transfer. Staff, disputes, taxes and acquisition are excluded.</p></div>
+<div><h3>4. Test with a real partner</h3><p>A sponsor would pre-fund a verified shelter account. An approved payment processor would settle donor gifts directly to that account. The shelter would reconcile deposits, refunds and matches before reporting. A randomized pilot should check incremental net funds, access for smaller donors and abuse before expansion.</p></div>
+</div>
+<div class="notice">The simulator assumes a stronger response from first-time donors. It can favor larger gifts. The score cannot establish a real donor’s motives or fraud risk. No real campaign, sponsorship or affiliation is implied.</div>
+<button class="ghost" id="newAmount" style="margin-top:20px">Try a new amount</button>
+</section>
+<footer class="foot"><strong>PawMatch · AI Fur Good prototype</strong><span>Fictional campaign. No payments, tracking or external services.</span></footer>
+</main>
+<script>
+"use strict";
+const model = {"beta":[-1.90922493702,-0.38524377821,-0.02085299245,-0.20989677133,1.29538404199,-1.13822801099,0.1090615015,0.09840209399,0.9316985233,-0.08197408609,-0.23749833399,-0.60395999067],"threshold":0.58,"cap":20,"pool":100,"budget":900,"operations":25,"feeRate":0.025,"fixed":0.5,"brier":0.1624,"baseBrier":0.1758,"worst":0.0146,"baseline":{"none":{"settled":187.575,"offers":0.0,"matches":0.0,"donor":5256.25,"sponsor":0.0,"fees":225.1938,"net":5006.0562},"first":{"settled":204.05,"offers":211.425,"matches":56.95,"donor":5621.25,"sponsor":900.0,"fees":242.5562,"net":6253.6938},"model":{"settled":208.15,"offers":261.625,"matches":44.025,"donor":6031.375,"sponsor":880.5,"fees":254.8594,"net":6632.0156}},"gain":378.3219,"lower":325.6373,"upper":431.307,"stress":117.5094};
+const choices = {first:"First visit",return:"Returning donor",burst:"Rapid retries"};
+const funds = ["Clinic visits","Meals"];
+const by = id => document.getElementById(id);
+const money = n => "RM"+n.toLocaleString("en-MY",{minimumFractionDigits:0,maximumFractionDigits:2});
+const decimal = n => n.toLocaleString("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct = p => (100*p).toFixed(1)+"%";
+const receiptName = id => "PM-"+String(id).padStart(4,"0");
+const fee = amount => model.feeRate*amount+model.fixed;
+function decision(gift,meal,scenario,remaining){
+  const returning = +(scenario==="return"), burst = +(scenario==="burst");
+  const x = Math.log(gift / 25), cap = Math.min(gift,model.cap), coverage=cap/gift;
+  function probability(t){
+    const features=[1,x,x*x,meal,returning,burst,t,t*x,t*coverage,t*meal,t*returning,t*returning*coverage];
+    return 1/(1+Math.exp(-features.reduce((s,f,i)=>s+f*model.beta[i],0)));
+  }
+  const p0=probability(0), p1=probability(1);
+  const value = (p1-p0)*(gift-fee(gift))/(p1*cap);
+  const status=burst?"retry":remaining<cap?"pool":value<model.threshold?"score":"yes";
+  return {p0,p1,value,status,match:status==="yes"?cap:0};
+}
+function totals(rows){
+  return rows.reduce((t,r)=>({gifts:t.gifts+r.gift, matches:t.matches+r.match,
+    fees:t.fees+fee(r.gift), remaining:t.remaining-r.match}),
+    {gifts:0,matches:0,fees:0,remaining:model.pool});
+}
+function commit(rows,request){
+  if(rows.some(r=>r.id===request.id))return "duplicate";
+  if(!Number.isInteger(request.gift)||request.gift<5||request.gift>200||
+    ![0,1].includes(request.meal)||!Object.hasOwn(choices,request.scenario)||
+    request.id!==rows.length+1)return "invalid";
+  const remain=totals(rows).remaining;
+  const offer=decision(request.gift,request.meal,request.scenario,remain);
+  if(offer.match!==request.match||request.match>remain)return "changed";
+  rows.push(Object.freeze({id:request.id,gift:request.gift,meal:request.meal,
+    scenario:request.scenario,match:offer.match}));
+  return "posted";
+}
+const key="pawmatch.public.demo.v1";
+let memoryOnly=false, rows=[], draft=null;
+function load(){
+  if(memoryOnly)return;
+  try{
+    const data=JSON.parse(localStorage.getItem(key)||"[]");
+    const fresh=[];
+    for(const r of data){if(commit(fresh,r)!=="posted")throw Error("ledger");}
+    rows=fresh;
+  }catch(err){memoryOnly=true;by("storageNote").hidden=false;}
+}
+function save(){
+  if(memoryOnly)return;
+  try{localStorage.setItem(key,JSON.stringify(rows));}
+  catch(err){memoryOnly=true;by("storageNote").hidden=false;}
+}
+function refresh(){
+  const remaining=totals(rows).remaining, text=by("amount").value.trim();
+  const gift=Number(text), scenario=by("profile").value, meal=Number(by("fund").value);
+  const valid=/^[1-9][0-9]{0,2}$/.test(text)&&gift>=5&&gift<=200;
+  by("balance").textContent=money(remaining)+" left";
+  document.querySelectorAll("[data-amount]").forEach(b=>b.setAttribute("aria-pressed",String(valid&&Number(b.dataset.amount)===gift)));
+  by("amountError").textContent="Enter a whole amount between RM5 and RM200.";by("amountError").hidden=valid;
+  by("amount").setAttribute("aria-invalid",String(!valid));
+  by("pay").disabled=!valid;
+  by("offer").hidden=!valid;
+  if(!valid){
+    draft=null;by("total").textContent="—";by("pay").textContent="Enter a valid gift";return;
+  }
+  const {p0,p1,value,status,match}=decision(gift,meal,scenario,remaining);
+  draft={id:rows.length+1,gift,meal,scenario,match};
+  by("offer").classList.toggle("off",!match);
+  by("offerTitle").textContent=match?"Sponsor match":"Gift without a match";
+  by("match").textContent=(match?"+ ":"")+money(match);
+  by("reason").textContent={
+    yes:"Matched ringgit for ringgit up to RM20. Your test gift is the only amount you enter.",
+    pool:"The remaining pool cannot cover this match. Your gift can still go through on its own.",
+    score:"The predicted benefit falls below the sponsor’s cutoff. Your gift can still go through on its own.",
+    retry:"Repeated attempts pause matching as an abuse precaution. This test gift can proceed without a match."
+  }[status];
+  by("prob").textContent=status==="retry"?"Rapid retries were excluded from the randomized offers. No match estimate is used.":"Estimated chance of settlement is "+pct(p0)+" without a match and "+pct(p1)+" with one.";
+  by("rationale").textContent=status==="retry"?"In a live pilot, repeated attempts would trigger a review.":"Expected extra donor proceeds per sponsor RM are RM"+value.toFixed(2)+". The cutoff is RM"+model.threshold.toFixed(2)+". A full match must fit the remaining pool.";
+  by("total").textContent=money(gift+match);
+  by("pay").textContent="Simulate "+money(gift)+" gift  →";
+}
+function showReceipt(r){
+  by("checkout").hidden=true;by("receipt").hidden=false;
+  by("receiptId").textContent=receiptName(r.id)+" · Test receipt";
+  by("receiptText").textContent=money(r.gift+r.match)+" before fees for "+(r.meal?"meals.":"clinic visits.");
+  by("bill").innerHTML=[["Your gift",money(r.gift)],["Sponsor",money(r.match)],["Estimated fee","− RM"+decimal(fee(r.gift))],["After payment fee","RM"+decimal(r.gift+r.match-fee(r.gift))],["Sponsor pool left",money(totals(rows).remaining)]].map(([title,v])=>'<div class="row"><span>'+title+'</span><strong>'+v+'</strong></div>').join("");
+  by("thanks").focus({preventScroll:true});
+  if(window.innerWidth<=850)by("receipt").scrollIntoView({block:"center"});
+}
+function resetForm(){
+  by("checkout").hidden=false;by("receipt").hidden=true;
+  by("checkout").reset();refresh();
+}
+function renderLedger(){
+  const x=totals(rows);
+  by("poolLabel").textContent=money(x.remaining)+" left";
+  by("poolFill").style.width=x.matches/model.pool*100+"%";
+  by("poolExplain").textContent=money(x.matches)+" used from a "+money(model.pool)+" demo budget. Each eligible test gift unlocks up to "+money(model.cap)+".";
+  by("stats").innerHTML=[["Donor gifts",x.gifts],["Sponsor funds",x.matches],["Combined gross",x.gifts+x.matches]].map(([name,val])=>'<div><small>'+name+'</small><strong>'+money(val)+'</strong></div>').join("");
+  by("postfees").textContent=rows.length+" test gifts · RM"+decimal(x.gifts+x.matches-x.fees)+" after estimated payment fees";
+  by("empty").hidden=rows.length>0;by("receiptTable").hidden=!rows.length;
+  by("export").disabled=by("reset").disabled=!rows.length;
+  by("resetAsk").hidden=by("duplicate").hidden=true;
+  by("log").innerHTML=[...rows].reverse().map(r=>'<tr><td>'+receiptName(r.id)+'</td><td>'+funds[r.meal]+'</td><td>'+choices[r.scenario]+'</td><td>'+money(r.gift)+'</td><td>'+money(r.match)+'</td><td>'+money(r.match+r.gift)+'</td><td><button class="textlink" data-replay="'+r.id+'">Replay</button></td></tr>').join("");
+}
+function evidence(){
+  const labels={none:"No sponsor",first:"First come, first served",model:"PawMatch"};
+  const max=Math.max(...Object.values(model.baseline).map(r=>r.net));
+  by("plot").innerHTML=Object.entries(model.baseline).map(([k,r])=>'<div class="row barlabel '+(k==="model"?"best":"")+'"><span>'+labels[k]+'</span><strong>RM'+decimal(r.net)+'</strong></div><div class="meter" aria-hidden="true"><span style="width:'+r.net/max*100+'%"></span></div>').join("");
+  by("economics").innerHTML=Object.entries(model.baseline).map(([k,r])=>'<tr><td>'+labels[k]+'</td>'+[r.settled,r.donor,r.sponsor,r.fees,model.operations,r.net].map(x=>'<td>'+decimal(x)+'</td>').join("")+'</tr>').join("");
+  by("delta").textContent="+RM"+decimal(model.gain);
+  by("bounds").textContent="Estimated extra net proceeds per 1,000 simulated users. The 95% paired bootstrap interval spans "+money(model.lower)+" to "+money(model.upper)+".";
+  by("stress").textContent="Halving the assumed response on the log-odds scale reduces the advantage to "+money(model.stress)+". These estimates describe this simulator only.";
+  by("fit").textContent="We trained logistic regression on 100,000 synthetic checkout starts, set the cutoff on 40,000 more and evaluated on the last 40,000. The test Brier score was "+model.brier+" versus "+model.baseBrier+" for the training mean. Lower is better. The largest gap between group averages was "+(100*model.worst).toFixed(1)+" percentage points.";
+  by("rule").textContent="For each amount, purpose and visit type, we compare settlement with and without a match. The policy asks for at least RM"+model.threshold.toFixed(2)+" of extra expected donor proceeds after fees per expected sponsor RM. Rapid retries receive no match. Every eligible gift gets a full match up to RM20 or none if the pool is too small.";
+}
+function view(id){
+  for(const name of ["give","ledger","research"])by(name).hidden=name!==id;
+  document.querySelectorAll("nav button").forEach(b=>{if(b.dataset.view===id)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
+  if(id==="ledger")renderLedger();
+  if(id==="give")refresh();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>view(b.dataset.view));
+document.querySelectorAll("[data-amount]").forEach(b=>b.onclick=()=>{by("amount").value=b.dataset.amount;refresh();});
+by("amount").oninput=by("fund").onchange=by("profile").onchange=refresh;
+by("checkout").onsubmit=e=>{
+  e.preventDefault();if(!draft||by("checkout").hidden)return;
+  const request=draft;draft=null;load();
+  const status=commit(rows,request);
+  if(status!=="posted"){
+    refresh();by("amountError").hidden=false;
+    by("amountError").textContent="The ledger changed. Review the current offer and try again.";
+    return;
+  }
+  save();showReceipt(request);
+};
+by("newGift").onclick=()=>{resetForm();by("amount").focus({preventScroll:true});};
+by("newAmount").onclick=by("tryGift").onclick=()=>{resetForm();view("give");};
+by("reset").onclick=()=>by("resetAsk").hidden=false;
+by("cancelReset").onclick=()=>by("resetAsk").hidden=true;
+by("doReset").onclick=()=>{rows=[];save();resetForm();renderLedger();};
+by("log").onclick=e=>{
+  const id=Number(e.target.dataset.replay);if(!id)return;
+  const receipt=rows.find(r=>r.id===id);
+  if(receipt&&commit(rows,receipt)==="duplicate"){
+    by("duplicate").textContent=receiptName(id)+" already settled. Duplicate blocked. No funds were added or deducted.";
+    by("duplicate").hidden=false;
+  }
+};
+by("export").onclick=()=>{
+  const file=["simulation_id,purpose,scenario,donor_rm,match_rm,gross_rm",...rows.map(r=>[receiptName(r.id),funds[r.meal],choices[r.scenario],r.gift,r.match,r.gift+r.match].join(","))].join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([file],{type:"text/csv"}));
+  a.download="PawMatch-test-ledger.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
+};
+window.addEventListener("storage",e=>{if(e.key===key){load();resetForm();renderLedger();}});
+load();refresh();renderLedger();evidence();
+</script></body></html>
