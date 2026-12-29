@@ -19,14 +19,24 @@ nav{gap:8px!important}nav button{font-size:15px;border-radius:99px;padding:9px 1
 @media(max-width:850px){.wrap{width:min(610px,91%)}.gift,.figures,.detail{grid-template-columns:1fr;gap:22px}.poster{max-height:280px;margin-bottom:20px}.poster svg{margin-top:-5%}.where svg{margin:0}.bar{flex-wrap:wrap;padding:14px 0 10px;gap:10px}nav{order:3;width:100%;justify-content:center}nav button{flex:1;padding:9px 3px;font-size:.9rem;white-space:nowrap}.story h1{font-size:clamp(2rem,7.6vw,2.55rem)}.foot{display:block}.foot span{display:block;margin-top:6px}.metrics{gap:9px}.metrics div{padding-left:8px}.metrics strong{font-size:1.15rem}.metrics small{font-size:.78rem}.page{padding:22px 0}.story .sub{margin-bottom:8px}.headline{display:block}.headline .ghost{margin-top:15px}}
 @media(max-width:480px){.poster svg{margin-top:0}.poster{border-radius:20px}.where{top:10px;left:10px;font-size:.72rem;padding:5px 8px}.fieldpair{gap:8px}.choices{gap:5px}.choices button, select{font-size:.84rem}select{padding:8px 5px}.card{padding:19px}.fund{font-size:.76rem;padding:5px 8px}.metrics strong{font-size:1.03rem}.brand{font-size:1.38rem}.headline h1{font-size:2.15rem}.top .badge{font-size:.66rem}.label{font-size:.84rem}.offer{padding:14px}.offer b{font-size:.93rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.picked{background:#dff3e6;color:#17483d;font-weight:700}
+#modeBar{padding:11px 17px;border:1px solid #bbd7c5;border-radius:13px;background:#e0f0e4;margin:16px 0 0;font-size:.9rem}
+#modeCaption{font-weight:650}
+#modeBar button{white-space:nowrap}
+#lab td:first-child{padding-left:7px}
+@media(max-width:950px){nav{gap:3px!important}nav button{padding:8px 9px;font-size:.86rem}}
+@media(max-width:560px){nav{display:grid!important;grid-template-columns:repeat(4,1fr)}nav button{padding:8px 2px;font-size:.77rem}#modeBar{align-items:start;flex-direction:column}}
+@media(max-width:365px){nav button{font-size:.69rem}}
 </style></head>
 <body>
 <header class="top"><div class="wrap bar">
 <button class="brand flex" data-view="give" aria-label="PawMatch home"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="14" fill="#09664d"/><g fill="#fff3d4"><ellipse cx="10" cy="19" rx="3.5" ry="4.4" transform="rotate(-24 10 19)"/><ellipse cx="18" cy="12" rx="3.6" ry="4.7"/><ellipse cx="27" cy="12" rx="3.6" ry="4.7"/><ellipse cx="34" cy="19" rx="3.5" ry="4.4" transform="rotate(24 34 19)"/><path d="M12 29Q22 10 32 29Q36 38 24 34Q22 33 20 34Q8 38 12 29Z"/></g><path d="M22 31Q14 25 19.5 24Q21 24 22 25Q24 23 26 24.5Q29 27 22 31" fill="#df783d"/></svg>PawMatch</button>
-<nav class="flex" aria-label="Main"><button data-view="give" aria-current="page">Give</button><button data-view="ledger">Sponsor desk</button><button data-view="research">Evidence</button></nav>
+<nav class="flex" aria-label="Main"><button data-view="give" aria-current="page">Give</button><button data-view="ledger">Sponsor desk</button><button data-view="research">Evidence</button><button data-view="lab">Reserve lab</button></nav>
 <span class="badge"><span class="dot"></span>Sandbox · MYR</span></div></header>
 <main class="wrap">
 <div id="storageNote" class="notice" hidden>This browser blocks local storage. Demo gifts will last for this tab only.</div>
+<div class="row" id="modeBar" hidden><span id="modeCaption"></span><button id="originalMode" class="textlink">Use original policy</button></div>
 <section id="give" class="page gift">
 <div class="story">
 <div class="poster">
@@ -124,33 +134,69 @@ nav{gap:8px!important}nav button{font-size:15px;border-radius:99px;padding:9px 1
 </div>
 <div class="card ledger"><div class="row tools"><h3>Settled test gifts</h3><div class="flex tools"><button class="ghost" id="export">Save CSV</button><button class="ghost warn" id="reset">Reset demo</button></div></div>
 <div class="notice" id="resetAsk" hidden><div class="row tools"><span>Clear this browser’s test gifts and refill the pool?</span><div class="flex"><button id="cancelReset" class="ghost">Cancel</button><button class="ghost warn" id="doReset">Clear gifts</button></div></div></div>
-<div id="empty" class="empty">No gifts recorded yet. Try the RM25 clinic checkout.<button class="textlink" id="tryGift">Make a test gift</button></div>
+<div id="empty" class="empty">No gifts recorded yet. Try a clinic checkout.<button class="textlink" id="tryGift">Make a test gift</button></div>
 <div class="tablewrap" id="receiptTable" hidden><table><thead><tr><th>Receipt</th><th>Fund</th><th>Scenario</th><th>Gift</th><th>Match</th><th>Gross</th><th>Test</th></tr></thead><tbody id="log"></tbody></table></div>
 <p id="duplicate" class="notice" role="status" hidden></p>
 <p class="mini">Replay sends the same receipt ID through the local settlement check. Each ID can debit the pool only once. This demonstrates duplicate handling in one browser. A live rollout needs signed payment events and atomic server-side budget checks.</p>
 </div></section>
 <section id="research" class="page" hidden>
-<div class="headline"><p class="eyebrow">Evidence · Synthetic data only</p><h1>When does a match help?</h1><p class="sub">A limited pool can run out before the end of the day. PawMatch estimates where the promise of a match could bring in additional donor funds. This is a simulation, with no observed fundraising results.</p></div>
+<div class="headline"><p class="eyebrow">Evidence · Synthetic data only</p><h1>When does a match help?</h1><p class="sub">The original policy is shown here. A limited pool can run out before the end of the day. PawMatch estimates where the promise of a match could bring in additional donor funds. This is a simulation, with no observed fundraising results.</p></div>
 <div class="figures">
 <div class="card"><h3>Estimated net proceeds</h3><p class="sub mini">Per 1,000 simulated checkout starts</p><div id="plot"></div></div>
 <div class="card tint"><p class="eyebrow">Compared with first come, first served</p><div id="delta" class="big"></div><p class="mini" id="bounds"></p><p class="sub mini" id="stress"></p></div>
 </div>
 <div class="card ledger"><h3>What reaches the rescue fund?</h3><div class="tablewrap"><table><thead><tr><th>Policy</th><th>Gifts</th><th>Donors (RM)</th><th>Sponsor (RM)</th><th>Fees (RM)</th><th>Ops (RM)</th><th>Net (RM)</th></tr></thead><tbody id="economics"></tbody></table></div>
-<p class="mini">Each row averages 40 held-out days, each with 1,000 distinct simulated users. Matches draw from RM900 per day. This checkout uses just RM100 so you can test depletion quickly. Figures are rounded independently.</p></div>
+<p class="mini">Each row averages 40 held-out days, each with 1,000 distinct simulated users. Matches draw from RM900 per day. This checkout uses just RM100 so you can test depletion quickly. The replay aggregates fees before rounding. Receipts round each fee to the nearest sen. Figures are rounded independently.</p></div>
 <div class="detail">
 <div><h3>1. Estimate a settled gift</h3><p id="fit"></p></div>
 <div><h3>2. Spend only when eligible</h3><p id="rule"></p></div>
 <div><h3>3. Count the costs</h3><p>The one-file app assumes free static hosting and RM0 server inference per 1,000 users. A live pilot allows RM25 for backend and reconciliation, plus an illustrative 2.5% and RM0.50 per settled donor payment. We assume one fee-free sponsor transfer. Staff, disputes, taxes and acquisition are excluded.</p></div>
 <div><h3>4. Test with a real partner</h3><p>A sponsor would pre-fund a verified shelter account. An approved payment processor would settle donor gifts directly to that account. The shelter would reconcile deposits, refunds and matches before reporting. A randomized pilot should check incremental net funds, access for smaller donors and abuse before expansion.</p></div>
 </div>
-<div class="notice">The simulator assumes a stronger response from first-time donors. It can favor larger gifts. The score cannot establish a real donor’s motives or fraud risk. No real campaign, sponsorship or affiliation is implied.</div>
+<div class="notice">The simulator assumes a stronger response from first-time donors. It can favor larger gifts. The optional Reserve lab tests a protected allocation. The score cannot establish a real donor’s motives or fraud risk. No real campaign, sponsorship or affiliation is implied.</div>
 <button class="ghost" id="newAmount" style="margin-top:20px">Try a new amount</button>
 </section>
+<section id="lab" class="page" hidden>
+<div class="headline"><p class="eyebrow">Sponsor experiment · 60 new simulated days</p>
+<h1>Make room for smaller gifts.</h1>
+<p class="sub">The original model gave no bonus to gifts of RM20 or less. Protect part of the sponsor pool for these donors and compare the result on the same 60,000 new simulated checkouts.</p></div>
+<div class="figures">
+<div class="card">
+<h2>Set aside a share</h2>
+<p class="sub mini">Offer a match in arrival order for RM5–20 gifts. Larger gifts draw from the rest using a score that accounts for uncertainty. Rapid retries stay ineligible.</p>
+<div class="fieldpair">
+<div class="field"><label for="shareChoice" class="label">Protected share</label>
+<select id="shareChoice"><option value="10">10% · RM90</option><option value="20" selected>20% · RM180</option><option value="30">30% · RM270</option></select></div>
+<div class="field"><label for="effectChoice" class="label">Donor response</label>
+<select id="effectChoice"><option value="base">As simulated</option><option value="half">Half the effect</option><option value="null">No effect</option></select></div>
+</div>
+<button id="tryReserve" class="primary">Try a RM10 gift</button>
+<p class="fine" id="tryNote"></p>
+</div>
+<div class="card tint" aria-live="polite">
+<p class="eyebrow">Small gifts offered a match</p><div class="big" id="smallRate"></div>
+<p class="mini" id="smallText"></p>
+<h3 style="margin-top:20px" id="reserveGain"></h3>
+<p class="sub mini" id="reserveInterval"></p><p class="sub mini" id="reserveFirst"></p>
+</div></div>
+<div class="card ledger">
+<h3>Compare policies on the same visitors</h3>
+<p class="sub mini">Each day has 1,000 new simulated users and RM900 of sponsor funds. Offer rates exclude rapid retries. A matched gift must also settle. All amounts are in Malaysian ringgit.</p>
+<div class="tablewrap"><table><thead><tr><th>Policy</th><th>RM5–10</th><th>RM11–20</th><th>Over RM20</th><th>Small matches</th><th>Pool used</th><th>Net funds</th></tr></thead><tbody id="accessTable"></tbody></table></div>
+<p class="mini" id="accessCost"></p>
+</div>
+<div class="detail">
+<div><h3>Why the model changed</h3><p>The original policy values estimated additional donor proceeds per sponsor RM. In the experiment, we subtract 1.28 estimated standard errors from that score for larger gifts. Uncertainty comes from variation across training days. We chose the cutoff that best protected net gains across two validation scenarios.</p></div>
+<div><h3>What could go wrong?</h3><p id="riskExplanation"></p></div>
+</div>
+<div class="notice">For the offer percentages, the RM11–20 group contains RM15 and RM20 simulated starts. Effects are varied on the log-odds scale. Fresh days use the same simulated behavior assumptions, so they do not validate real donation rates. The original 40-day evaluation remains under Evidence.</div>
+</section>
+
 <footer class="foot"><strong>PawMatch · AI Fur Good prototype</strong><span>Fictional campaign. No payments, tracking or external services.</span></footer>
 </main>
 <script>
 "use strict";
-const model = {"beta":[-1.90922493702,-0.38524377821,-0.02085299245,-0.20989677133,1.29538404199,-1.13822801099,0.1090615015,0.09840209399,0.9316985233,-0.08197408609,-0.23749833399,-0.60395999067],"threshold":0.58,"cap":20,"pool":100,"budget":900,"operations":25,"feeRate":0.025,"fixed":0.5,"brier":0.1624,"baseBrier":0.1758,"worst":0.0146,"baseline":{"none":{"settled":187.575,"offers":0.0,"matches":0.0,"donor":5256.25,"sponsor":0.0,"fees":225.1938,"net":5006.0562},"first":{"settled":204.05,"offers":211.425,"matches":56.95,"donor":5621.25,"sponsor":900.0,"fees":242.5562,"net":6253.6938},"model":{"settled":208.15,"offers":261.625,"matches":44.025,"donor":6031.375,"sponsor":880.5,"fees":254.8594,"net":6632.0156}},"gain":378.3219,"lower":325.6373,"upper":431.307,"stress":117.5094};
+const model = {"beta":[-1.90922493702,-0.38524377821,-0.02085299245,-0.20989677133,1.29538404199,-1.13822801099,0.1090615015,0.09840209399,0.9316985233,-0.08197408609,-0.23749833399,-0.60395999067],"threshold":0.58,"cap":20,"pool":100,"budget":900,"operations":25,"feeRate":0.025,"fixed":0.5,"brier":0.1624,"baseBrier":0.1758,"worst":0.0146,"baseline":{"none":{"settled":187.575,"offers":0.0,"matches":0.0,"donor":5256.25,"sponsor":0.0,"fees":225.1938,"net":5006.0562},"first":{"settled":204.05,"offers":211.425,"matches":56.95,"donor":5621.25,"sponsor":900.0,"fees":242.5562,"net":6253.6938},"model":{"settled":208.15,"offers":261.625,"matches":44.025,"donor":6031.375,"sponsor":880.5,"fees":254.8594,"net":6632.0156}},"gain":378.3219,"lower":325.6373,"upper":431.307,"stress":117.5094,"access":{"base":{"first":{"net":6095.1917,"spend":900.0,"match":57.9167,"small":33.85,"eligible":23.3396,"low":24.1397,"mid":22.4093,"large":22.6617,"repeat":23.5294,"diff":-299.8542,"lo":-338.325,"hi":-261.6823,"first":0.0},"original":{"net":6395.0458,"spend":877.3333,"match":43.8667,"small":0.0,"eligible":0.0,"low":0.0,"mid":0.0,"large":49.5309,"repeat":0.0,"diff":0.0,"lo":0.0,"hi":0.0,"first":299.8542},"r0":{"net":6410.0917,"spend":895.0,"match":44.75,"small":0.0,"eligible":0.0,"low":0.0,"mid":0.0,"large":49.6338,"repeat":0.0,"diff":15.0458,"lo":-9.2012,"hi":40.3982,"first":314.9},"r10":{"net":6367.8562,"spend":888.3333,"match":47.85,"small":7.9333,"eligible":5.0145,"low":5.7766,"mid":4.1282,"large":44.3104,"repeat":5.1151,"diff":-27.1896,"lo":-55.2876,"hi":3.398,"first":272.6646},"r20":{"net":6343.025,"spend":899.6667,"match":51.0167,"small":15.0333,"eligible":9.8764,"low":10.8185,"mid":8.781,"large":40.2213,"repeat":9.986,"diff":-52.0208,"lo":-86.2965,"hi":-15.7365,"first":247.8333},"r30":{"net":6293.8583,"spend":890.0,"match":53.1333,"small":22.1333,"eligible":14.7931,"low":15.8167,"mid":13.6029,"large":35.1722,"repeat":14.9268,"diff":-101.1875,"lo":-137.298,"hi":-63.3704,"first":198.6667}},"half":{"first":{"net":5938.3125,"spend":900.0,"match":57.75,"small":33.0667,"eligible":28.0803,"low":28.9414,"mid":27.0789,"large":27.2214,"repeat":28.2144,"diff":-19.1229,"lo":-63.1424,"hi":27.191,"first":0.0},"original":{"net":5957.4354,"spend":768.0,"match":38.4,"small":0.0,"eligible":0.0,"low":0.0,"mid":0.0,"large":56.768,"repeat":0.0,"diff":0.0,"lo":0.0,"hi":0.0,"first":19.1229},"r0":{"net":6044.7083,"spend":834.3333,"match":41.7167,"small":0.0,"eligible":0.0,"low":0.0,"mid":0.0,"large":61.8108,"repeat":0.0,"diff":87.2729,"lo":64.1756,"hi":109.1907,"first":106.3958},"r10":{"net":6058.9479,"spend":862.3333,"match":46.5833,"small":7.9667,"eligible":6.1371,"low":6.9698,"mid":5.1688,"large":57.4817,"repeat":6.3241,"diff":101.5125,"lo":69.2442,"hi":133.4167,"first":120.6354},"r20":{"net":6079.6833,"spend":890.6667,"match":50.7667,"small":15.2333,"eligible":12.4971,"low":13.6049,"mid":11.2089,"large":53.1806,"repeat":12.5785,"diff":122.2479,"lo":82.499,"hi":162.6217,"first":141.3708},"r30":{"net":6060.8979,"spend":888.3333,"match":53.3333,"small":22.4167,"eligible":18.728,"low":19.709,"mid":17.5873,"large":46.5358,"repeat":19.0072,"diff":103.4625,"lo":59.2241,"hi":148.3646,"first":122.5854}},"null":{"first":{"net":5748.3958,"spend":900.0,"match":57.2667,"small":31.9667,"eligible":33.2355,"low":34.1652,"mid":32.1546,"large":31.962,"repeat":33.5155,"diff":307.6667,"lo":275.0,"hi":340.0,"first":0.0},"original":{"net":5440.7292,"spend":592.3333,"match":29.6167,"small":0.0,"eligible":0.0,"low":0.0,"mid":0.0,"large":58.2858,"repeat":0.0,"diff":0.0,"lo":0.0,"hi":0.0,"first":-307.6667},"r0":{"net":5508.0625,"spend":659.6667,"match":32.9833,"small":0.0,"eligible":0.0,"low":0.0,"mid":0.0,"large":65.5166,"repeat":0.0,"diff":67.3333,"lo":57.3333,"hi":77.6667,"first":-240.3333},"r10":{"net":5590.7292,"spend":742.3333,"match":40.6,"small":7.9833,"eligible":7.4591,"low":8.5849,"mid":6.1501,"large":64.7062,"repeat":7.5913,"diff":150.0,"lo":137.0,"hi":162.3333,"first":-157.6667},"r20":{"net":5659.0625,"spend":810.6667,"match":46.85,"small":15.3167,"eligible":15.5245,"low":16.7043,"mid":14.1528,"large":62.3344,"repeat":15.5196,"diff":218.3333,"lo":201.3333,"hi":233.3333,"first":-89.3333},"r30":{"net":5698.7292,"spend":850.3333,"match":51.5,"small":22.4833,"eligible":23.6486,"low":25.1146,"mid":21.944,"large":58.1705,"repeat":23.6224,"diff":258.0,"lo":234.6667,"hi":279.6667,"first":-49.6667}}},"reserveCut":0.54,"defaultShare":20,"clusterCov":[[0.0004675291154,4.3391126e-06,-8.64918768e-05,-0.0002244431205,-0.0001989067028,-0.0001233398685,-0.0001416947761,-7.71060221e-05,-0.0001493383677,0.0002036656968,0.0002987328161,-0.0001110362751],[4.3391126e-06,0.0002266091613,1.2718676e-05,2.4250932e-06,-1.812986e-05,3.45500212e-05,-0.0001357522947,-0.0001302838685,0.0001874471181,-5.03118181e-05,-0.0001126820504,0.0001890328411],[-8.64918768e-05,1.2718676e-05,0.0001041473827,5.56220912e-05,2.22902635e-05,0.0001403310676,-0.0001848320325,0.0001069725235,0.0003186495415,-6.23834489e-05,2.24168549e-05,-6.61038241e-05],[-0.0002244431205,2.4250932e-06,5.56220912e-05,0.0006335326155,-4.10853138e-05,-4.33643559e-05,-1.77032075e-05,0.0001047579045,0.0001971146861,-0.000660981169,0.0001109254918,-3.4699891e-05],[-0.0001989067028,-1.812986e-05,2.22902635e-05,-4.10853138e-05,0.000477631752,8.92457187e-05,0.0003698373186,-1.25872922e-05,-0.0002125994653,2.6884262e-05,-0.0006357104505,0.0002438991852],[-0.0001233398685,3.45500212e-05,0.0001403310676,-4.33643559e-05,8.92457187e-05,0.0033738885185,0.0005229719641,-9.98400535e-05,-0.0001756736978,-6.53982566e-05,-0.0001797744311,0.000111101959],[-0.0001416947761,-0.0001357522947,-0.0001848320325,-1.77032075e-05,0.0003698373186,0.0005229719641,0.005226857731,-0.001535683105,-0.0062092613067,-3.622017e-05,-0.002583843686,0.0026410125926],[-7.71060221e-05,-0.0001302838685,0.0001069725235,0.0001047579045,-1.25872922e-05,-9.98400535e-05,-0.001535683105,0.0009733831138,0.0021709878722,-0.0001834836508,0.0002904229482,-0.000337468928],[-0.0001493383677,0.0001874471181,0.0003186495415,0.0001971146861,-0.0002125994653,-0.0001756736978,-0.0062092613067,0.0021709878722,0.0082254900873,-0.0003792565422,0.0026502043159,-0.0031063308062],[0.0002036656968,-5.03118181e-05,-6.23834489e-05,-0.000660981169,2.6884262e-05,-6.53982566e-05,-3.622017e-05,-0.0001834836508,-0.0003792565422,0.0011509785979,-0.0001425958096,8.24142263e-05],[0.0002987328161,-0.0001126820504,2.24168549e-05,0.0001109254918,-0.0006357104505,-0.0001797744311,-0.002583843686,0.0002904229482,0.0026502043159,-0.0001425958096,0.0055967299363,-0.0059610707488],[-0.0001110362751,0.0001890328411,-6.61038241e-05,-3.4699891e-05,0.0002438991852,0.000111101959,0.0026410125926,-0.000337468928,-0.0031063308062,8.24142263e-05,-0.0059610707488,0.0074320226639]],"zPenalty":1.28};
 const choices = {first:"First visit",return:"Returning donor",burst:"Rapid retries"};
 const funds = ["Clinic visits","Meals"];
 const by = id => document.getElementById(id);
@@ -169,27 +215,37 @@ function decision(gift,meal,scenario,remaining){
   }
   const p0=probability(0), p1=probability(1);
   const value = (p1-p0)*(gift-fee(gift))/(p1*cap);
-  const status=burst?"retry":remaining<cap?"pool":value<model.threshold?"score":"yes";
-  return {p0,p1,value,status,match:status==="yes"?cap:0};
+  let conservative=value;
+  if(activeShare&&!burst&&gift>model.cap){
+    const vec=t=>[1,x,x*x,meal,returning,burst,t,t*x,t*coverage,t*meal,t*returning,t*returning*coverage];
+    const X0=vec(0),X1=vec(1);
+    const grad=X0.map((v,i)=>(gift-fee(gift))/cap*(p0/p1)*((1-p1)*X1[i]-(1-p0)*v));
+    const variance=model.clusterCov.reduce((total,row,i)=>total+grad[i]*row.reduce((s,v,j)=>s+grad[j]*v,0),0);
+    conservative=value-model.zPenalty*Math.sqrt(Math.max(0,variance));
+  }
+  const pass=activeShare?(gift<=model.cap||conservative>=model.reserveCut):value>=model.threshold;
+  const status=burst?"retry":remaining<cap?"pool":!pass?"score":"yes";
+  return {p0,p1,value,conservative,status,match:status==="yes"?cap:0};
 }
 function totals(rows){
   return rows.reduce((t,r)=>({gifts:t.gifts+r.gift, matches:t.matches+r.match,
-    fees:t.fees+receiptFee(r.gift), remaining:t.remaining-r.match}),
-    {gifts:0,matches:0,fees:0,remaining:model.pool});
+    fees:t.fees+receiptFee(r.gift), smallSpent:t.smallSpent+(r.gift<=model.cap?r.match:0), remaining:t.remaining-r.match}),
+    {gifts:0,matches:0,fees:0,smallSpent:0,remaining:model.pool});
 }
 function commit(rows,request){
   if(rows.some(r=>r.id===request.id))return "duplicate";
   if(!Number.isInteger(request.gift)||request.gift<5||request.gift>200||
     ![0,1].includes(request.meal)||!Object.hasOwn(choices,request.scenario)||
     request.id!==rows.length+1)return "invalid";
-  const remain=totals(rows).remaining;
+  const remain=poolFor(totals(rows),request.gift);
   const offer=decision(request.gift,request.meal,request.scenario,remain);
   if(offer.match!==request.match||request.match>remain)return "changed";
   rows.push(Object.freeze({id:request.id,gift:request.gift,meal:request.meal,
     scenario:request.scenario,match:offer.match}));
   return "posted";
 }
-const key="pawmatch.public.demo.v1";
+let activeShare=0,oldShare=0,key="pawmatch.public.demo.v1";
+const temporary={};
 let memoryOnly=false, rows=[], draft=null;
 function load(){
   if(memoryOnly)return;
@@ -218,7 +274,9 @@ function refresh(){
   if(!valid){
     draft=null;by("total").textContent="—";by("pay").textContent="Enter a valid gift";return;
   }
-  const {p0,p1,value,status,match}=decision(gift,meal,scenario,remaining);
+  const available=poolFor(totals(rows),gift);
+  const {p0,p1,value,conservative,status,match}=decision(gift,meal,scenario,available);
+  if(activeShare)by("balance").textContent=money(available)+" in this pool";
   draft={id:rows.length+1,gift,meal,scenario,match};
   by("offer").classList.toggle("off",!match);
   by("offerTitle").textContent=match?"Sponsor match":"Gift without a match";
@@ -231,6 +289,16 @@ function refresh(){
   }[status];
   by("prob").textContent=status==="retry"?"Rapid retries were excluded from the randomized offers. No match estimate is used.":"Estimated chance of settlement is "+pct(p0)+" without a match and "+pct(p1)+" with one.";
   by("rationale").textContent=status==="retry"?"In a live pilot, repeated attempts would trigger a review.":"Expected extra donor proceeds per sponsor RM are RM"+value.toFixed(2)+". The cutoff is RM"+model.threshold.toFixed(2)+". A full match must fit the remaining pool.";
+  if(activeShare&&status!=="retry"){
+    const small=gift<=model.cap;
+    if(small){
+      by("offerTitle").textContent=match?"Protected match":"Small gift";
+      by("reason").textContent=match?"This gift qualifies for the protected RM5–20 pool in arrival order.":"The small-gift pool cannot cover a full match. Your gift can still proceed.";
+      by("rationale").textContent="Small gifts bypass the model cutoff. Each successful test gift uses only this pool, with "+money(available)+" currently available.";
+    }else{
+      by("rationale").textContent="Per sponsor RM, the model estimates RM"+value.toFixed(3)+" of additional donor proceeds. Subtracting the uncertainty allowance gives RM"+conservative.toFixed(3)+" against a cutoff of RM"+model.reserveCut.toFixed(2)+". Larger gifts use a separate pool.";
+    }
+  }
   by("total").textContent=money(gift+match);
   by("pay").textContent="Simulate "+money(gift)+" gift  →";
 }
@@ -251,6 +319,7 @@ function renderLedger(){
   by("poolLabel").textContent=money(x.remaining)+" left";
   by("poolFill").style.width=x.matches/model.pool*100+"%";
   by("poolExplain").textContent=money(x.matches)+" used from a "+money(model.pool)+" demo budget. Each eligible test gift unlocks up to "+money(model.cap)+".";
+  if(activeShare)by("poolExplain").textContent="RM5–20 gifts have "+money(poolFor(x,10))+" left from "+money(activeShare)+". Larger gifts have "+money(poolFor(x,25))+" left from "+money(model.pool-activeShare)+". These balances cannot be combined.";
   by("stats").innerHTML=[["Donor gifts",x.gifts],["Sponsor funds",x.matches],["Combined gross",x.gifts+x.matches]].map(([name,val])=>'<div><small>'+name+'</small><strong>'+money(val)+'</strong></div>').join("");
   by("postfees").textContent=rows.length+(rows.length===1?" test gift":" test gifts")+" · RM"+decimal(x.gifts+x.matches-x.fees)+" after estimated payment fees";
   by("empty").hidden=rows.length>0;by("receiptTable").hidden=!rows.length;
@@ -270,7 +339,7 @@ function evidence(){
   by("rule").textContent="For each amount, purpose and visit type, we compare settlement with and without a match. The policy asks for at least RM"+model.threshold.toFixed(2)+" of extra expected donor proceeds after fees per expected sponsor RM. Rapid retries receive no match. Every eligible gift gets a full match up to RM20 or none if the pool is too small.";
 }
 function view(id){
-  for(const name of ["give","ledger","research"])by(name).hidden=name!==id;
+  for(const name of ["give","ledger","research","lab"])by(name).hidden=name!==id;
   document.querySelectorAll("nav button").forEach(b=>{if(b.dataset.view===id)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
   if(id==="ledger")renderLedger();
   if(id==="give")refresh();
@@ -291,7 +360,7 @@ by("checkout").onsubmit=e=>{
   save();showReceipt(request);
 };
 by("newGift").onclick=()=>{resetForm();by("amount").focus({preventScroll:true});};
-by("newAmount").onclick=by("tryGift").onclick=()=>{resetForm();view("give");};
+by("newAmount").onclick=by("tryGift").onclick=()=>{setPolicy(activeShare);};
 by("reset").onclick=()=>by("resetAsk").hidden=false;
 by("cancelReset").onclick=()=>by("resetAsk").hidden=true;
 by("doReset").onclick=()=>{rows=[];save();resetForm();renderLedger();};
@@ -306,8 +375,50 @@ by("log").onclick=e=>{
 by("export").onclick=()=>{
   const file=["simulation_id,purpose,scenario,donor_rm,match_rm,gross_rm",...rows.map(r=>[receiptName(r.id),funds[r.meal],choices[r.scenario],r.gift,r.match,r.gift+r.match].join(","))].join("\r\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([file],{type:"text/csv"}));
-  a.download="PawMatch-test-ledger.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
+  a.download="PawMatch-test-ledger-"+(activeShare||"original")+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
 };
 window.addEventListener("storage",e=>{if(e.key===key){load();resetForm();renderLedger();}});
-load();refresh();renderLedger();evidence();
+function trial(){
+  const share=Number(by("shareChoice").value),effect=by("effectChoice").value;
+  const data=model.access[effect], r=data["r"+share], ref=data.original, alt=data.r0;
+  const signed=x=>(x>=0?"+":"−")+"RM"+decimal(Math.abs(x));
+  const percent=x=>x.toFixed(2)+"%";
+  by("smallRate").textContent=percent(r.eligible);
+  by("smallText").textContent="Of eligible RM5–20 checkout starts, up from "+percent(ref.eligible)+" originally. That yields "+r.small.toFixed(2)+" settled small matches per 1,000 users. The offer rate for returning small donors is "+percent(r.repeat)+".";
+  by("reserveGain").textContent=signed(r.diff)+" net vs original";
+  by("reserveInterval").textContent="95% paired bootstrap interval from "+signed(r.lo)+" to "+signed(r.hi)+" per 1,000 simulated users.";
+  by("reserveFirst").textContent=signed(r.first)+" compared with first come, first served.";
+  by("tryReserve").textContent="Try a RM10 gift with "+share+"% protected";
+  by("tryNote").textContent="Checkout uses a separate RM100 test pool, including RM"+share+" for small gifts. Response settings change the analysis only.";
+  by("accessTable").innerHTML=Object.entries({first:"First come",original:"Original",r0:"Adjusted, no reserve",r10:"10% reserve",r20:"20% reserve",r30:"30% reserve"}).map(([key,name])=>{
+    const row=data[key],selected=key==="r"+share;
+    return '<tr'+(selected?' class="picked"':'')+'><td>'+name+'</td>'+[percent(row.low),percent(row.mid),percent(row.large),row.small.toFixed(2),decimal(row.spend),decimal(row.net)].map(v=>'<td>'+v+'</td>').join("")+'</tr>';
+  }).join("");
+  by("accessCost").textContent="To isolate the reserve effect, compare against the same adjusted score without a reserve. Net proceeds change by "+signed(r.net-alt.net)+" per 1,000 users. Group percentages measure offers. The last three columns are daily averages.";
+  by("riskExplanation").textContent="When a match changes no one’s behavior, every policy receives the same donor funds. The "+share+"% reserve then leaves "+money(model.budget-model.access.null["r"+share].spend)+" unspent on average. The model cannot make up for idle sponsor funds. A pilot should also test releasing unused money near closing time.";
+}
+function setPolicy(share){
+  if(![0,10,20,30].includes(share))return;
+  activeShare=share;
+  key=activeShare?"pawmatch.public.reserve.v2."+share:"pawmatch.public.demo.v1";
+  if(memoryOnly)temporary[oldShare]=rows;
+  oldShare=activeShare;
+  rows=temporary[activeShare]||[];
+  load();resetForm();renderLedger();
+  by("modeBar").hidden=!share;
+  by("modeCaption").textContent="Reserve mode · "+share+"% for RM5–20 gifts · separate test ledger";
+  if(share){
+    by("amount").value="10";by("fund").value="0";by("profile").value="first";
+  }
+  refresh();view("give");
+}
+function poolFor(all,amount){
+  if(!activeShare)return all.remaining;
+  return amount<=model.cap?activeShare-all.smallSpent:model.pool-activeShare-(all.matches-all.smallSpent);
+}
+by("shareChoice").onchange=by("effectChoice").onchange=trial;
+by("tryReserve").onclick=()=>setPolicy(Number(by("shareChoice").value));
+by("originalMode").onclick=()=>setPolicy(0);
+
+load();refresh();renderLedger();evidence();trial();
 </script></body></html>
