@@ -159,6 +159,7 @@ const decimal = n => n.toLocaleString("en-MY",{minimumFractionDigits:2,maximumFr
 const pct = p => (100*p).toFixed(1)+"%";
 const receiptName = id => "PM-"+String(id).padStart(4,"0");
 const fee = amount => model.feeRate*amount+model.fixed;
+const receiptFee = amount => Math.round(100*fee(amount)+1e-8)/100;
 function decision(gift,meal,scenario,remaining){
   const returning = +(scenario==="return"), burst = +(scenario==="burst");
   const x = Math.log(gift / 25), cap = Math.min(gift,model.cap), coverage=cap/gift;
@@ -173,7 +174,7 @@ function decision(gift,meal,scenario,remaining){
 }
 function totals(rows){
   return rows.reduce((t,r)=>({gifts:t.gifts+r.gift, matches:t.matches+r.match,
-    fees:t.fees+fee(r.gift), remaining:t.remaining-r.match}),
+    fees:t.fees+receiptFee(r.gift), remaining:t.remaining-r.match}),
     {gifts:0,matches:0,fees:0,remaining:model.pool});
 }
 function commit(rows,request){
@@ -237,7 +238,7 @@ function showReceipt(r){
   by("checkout").hidden=true;by("receipt").hidden=false;
   by("receiptId").textContent=receiptName(r.id)+" · Test receipt";
   by("receiptText").textContent=money(r.gift+r.match)+" before fees for "+(r.meal?"meals.":"clinic visits.");
-  by("bill").innerHTML=[["Your gift",money(r.gift)],["Sponsor",money(r.match)],["Estimated fee","− RM"+decimal(fee(r.gift))],["After payment fee","RM"+decimal(r.gift+r.match-fee(r.gift))],["Sponsor pool left",money(totals(rows).remaining)]].map(([title,v])=>'<div class="row"><span>'+title+'</span><strong>'+v+'</strong></div>').join("");
+  by("bill").innerHTML=[["Your gift",money(r.gift)],["Sponsor",money(r.match)],["Estimated fee","− RM"+decimal(receiptFee(r.gift))],["After payment fee","RM"+decimal(r.gift+r.match-receiptFee(r.gift))],["Sponsor pool left",money(totals(rows).remaining)]].map(([title,v])=>'<div class="row"><span>'+title+'</span><strong>'+v+'</strong></div>').join("");
   by("thanks").focus({preventScroll:true});
   if(window.innerWidth<=850)by("receipt").scrollIntoView({block:"center"});
 }
@@ -251,7 +252,7 @@ function renderLedger(){
   by("poolFill").style.width=x.matches/model.pool*100+"%";
   by("poolExplain").textContent=money(x.matches)+" used from a "+money(model.pool)+" demo budget. Each eligible test gift unlocks up to "+money(model.cap)+".";
   by("stats").innerHTML=[["Donor gifts",x.gifts],["Sponsor funds",x.matches],["Combined gross",x.gifts+x.matches]].map(([name,val])=>'<div><small>'+name+'</small><strong>'+money(val)+'</strong></div>').join("");
-  by("postfees").textContent=rows.length+" test gifts · RM"+decimal(x.gifts+x.matches-x.fees)+" after estimated payment fees";
+  by("postfees").textContent=rows.length+(rows.length===1?" test gift":" test gifts")+" · RM"+decimal(x.gifts+x.matches-x.fees)+" after estimated payment fees";
   by("empty").hidden=rows.length>0;by("receiptTable").hidden=!rows.length;
   by("export").disabled=by("reset").disabled=!rows.length;
   by("resetAsk").hidden=by("duplicate").hidden=true;
